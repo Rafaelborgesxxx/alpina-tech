@@ -1,0 +1,659 @@
+        /* ==========================================================================
+           1. VARIÁVEIS DE DESIGN E RESET
+           ========================================================================== */
+        :root {
+            --bg-dark: #0B132B;
+            --bg-card: #1C2541;
+            --bg-light: #F4F6F9;
+            --accent-neon: #00E5FF;
+            --text-light: #FFFFFF;
+            --text-muted: #A5AEC0;
+            --text-dark: #1C2541;
+            --font-title: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-neon);
+            color: var(--bg-dark);
+            font-family: var(--font-title);
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.5);
+            background-color: #00b9d1;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAV
+           ========================================================================== */
+        header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-content nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-content nav a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .header-content nav a:hover,
+        .header-content nav a:focus-visible {
+            color: var(--accent-neon);
+        }
+
+        .language-picker {
+            flex-shrink: 0;
+        }
+
+        .language-picker select {
+            min-width: 4.25rem;
+            padding: 0.55rem 0.45rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .language-picker select:focus-visible {
+            outline: 2px solid var(--accent-neon);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            display: block;
+            width: auto;
+            height: 72px;
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO 1: HERO
+           ========================================================================== */
+        .hero {
+            padding: 10rem 0 6rem 0;
+            background: linear-gradient(135deg, #0B132B 0%, #1C2541 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            animation: hero-glow 7s ease-in-out infinite alternate;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .hero-art {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            justify-self: end;
+            height: auto;
+            border: 1px solid rgba(0, 229, 255, 0.16);
+            border-radius: 8px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            animation: rise-in 0.7s ease-out both;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: rise-in 0.7s 0.15s ease-out both;
+        }
+
+        .hero .btn {
+            animation: rise-in 0.7s 0.3s ease-out both;
+        }
+
+        @keyframes rise-in {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes hero-glow {
+            from {
+                opacity: 0.55;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+        }
+
+        .video-apresentacao {
+            padding: 5rem 0;
+            background-color: #070d1e;
+        }
+
+        .video-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .video-copy {
+            max-width: 520px;
+        }
+
+        .video-eyebrow {
+            color: var(--accent-neon);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .video-copy h2 {
+            margin: 0.75rem 0 1rem;
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        .video-copy p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .video-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .video-status i {
+            color: var(--accent-neon);
+            font-size: 0.55rem;
+        }
+
+        .video-preview {
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 8px;
+            background-color: var(--bg-dark);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .video-preview::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(11, 19, 43, 0.2), rgba(11, 19, 43, 0.7));
+        }
+
+        .video-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            object-fit: cover;
+        }
+
+        .video-preview-label {
+            position: absolute;
+            z-index: 1;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            color: var(--text-light);
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           4. SEÇÃO 2: DORES (AGITAÇÃO)
+           ========================================================================== */
+        .dores {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--bg-dark);
+        }
+
+        .section-header p {
+            color: #5b6880;
+        }
+
+        .grid-dores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-dor {
+            background-color: #FFFFFF;
+            padding: 2.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-top: 4px solid var(--bg-dark);
+        }
+
+        .card-dor:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-dor i {
+            font-size: 2rem;
+            color: #ff4d4d;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-dor h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--bg-dark);
+        }
+
+        .card-dor p {
+            color: #5b6880;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. SEÇÃO 3: SOLUÇÕES (PILORES)
+           ========================================================================== */
+        .solucoes {
+            padding: 6rem 0;
+            background-color: var(--bg-dark);
+        }
+
+        .solucoes .section-header h2 {
+            color: var(--text-light);
+        }
+
+        .solucoes .section-header p {
+            color: var(--text-muted);
+        }
+
+        .grid-solucoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-solucao {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .card-solucao:hover {
+            border-color: var(--accent-neon);
+        }
+
+        .card-solucao i {
+            font-size: 2rem;
+            color: var(--accent-neon);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-solucao h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-solucao p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO 4: MÉTODO
+           ========================================================================== */
+        .metodo {
+            background-color: #070d1e;
+            padding: 6rem 0;
+        }
+
+        .metodo .section-header h2 {
+            color: var(--text-light);
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .step {
+            position: relative;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--accent-neon);
+            color: var(--accent-neon);
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .step h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           7. SEÇÃO 5: CONTATO & LEAD FORM
+           ========================================================================== */
+        .contato {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #070d1e 0%, #0B132B 100%);
+        }
+
+        .contato .section-header h2 {
+            color: var(--text-light);
+        }
+
+        .contato .section-header p {
+            color: var(--text-muted);
+        }
+
+        .contato-form {
+            background-color: var(--bg-card);
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.85rem 1rem;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contato-form .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* ==========================================================================
+           8. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: #050914;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        footer .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ==========================================================================
+           9. RESPONSIVIDADE (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-art {
+                width: min(100%, 520px);
+                justify-self: center;
+            }
+
+            .video-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .video-copy {
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .video-copy h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .contato-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            header {
+                padding: 1rem 0;
+            }
+
+            .header-content nav {
+                gap: 0.55rem;
+                font-size: 0.85rem;
+            }
+
+            header .container {
+                gap: 0.6rem;
+            }
+
+            .logo img {
+                height: 58px;
+            }
+
+            .language-picker select {
+                min-width: 3.5rem;
+                padding: 0.45rem 0.25rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpina Tech | Engenharia de Processos, IA e Dados</title>
+    <meta name="description" content="A Alpina Tech transforma processos com engenharia, inteligência artificial e dados.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Alpina Tech",
+      "description": "Transforma processos e dados em decisões melhores por meio de engenharia de processos, inteligência artificial e análise de dados.",
+      "knowsAbout": [
+        "Engenharia de processos",
+        "Inteligência artificial",
+        "Dados e analytics"
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a class="logo" href="#inicio" aria-label="Alpina Tech - início" data-i18n-aria="homeLabel">
+                <img src="assets/alpina-tech-logo.jpg" alt="Alpina Tech">
+            </a>
+            <nav aria-label="Navegação principal" data-i18n-aria="navLabel">
+                <a href="#solucoes" data-i18n="navSolutions">Soluções</a>
+                <a href="#metodo" data-i18n="navMethod">Método</a>
+                <a href="#contato" data-i18n="navContact">Contato</a>
+            </nav>
+            <label class="language-picker">
+                <span class="sr-only" data-i18n="languageLabel">Idioma</span>
+                <select id="language-select" aria-label="Idioma" data-i18n-aria="languageLabel">
+                    <option value="pt">PT</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">Menos esforço no operacional. Mais inteligência para crescer.</h1>
+                <p data-i18n="heroDescription">A Alpina Tech transforma processos e dados em decisões melhores e resultados para o seu negócio.</p>
+                <a class="btn" href="#contato" data-i18n="heroCta">Vamos conversar</a>
+            </div>
+            <img
+                class="hero-art"
+                src="assets/alpina-tech.jpg"
+                alt="Arte da marca Alpina Tech com montanhas e circuitos em azul"
+                data-i18n-alt="heroImageAlt"
+                width="1408"
+                height="768"
+            >
+        </div>
+    </section>
+
+        <section class="video-apresentacao" aria-labelledby="video-titulo">
+            <div class="container video-layout">
+                <div class="video-copy">
+                    <span class="video-eyebrow">ALPINA TECH</span>
+                    <h2 id="video-titulo" data-i18n="videoTitle">Tecnologia que simplifica. Inteligência que impulsiona.</h2>
+                    <p data-i18n="videoDescription">Estamos preparando uma apresentação em vídeo para mostrar como engenharia de processos, inteligência artificial e dados podem apoiar o crescimento da sua empresa.</p>
+                    <span class="video-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> <span data-i18n="videoStatus">Vídeo de apresentação em produção</span></span>
+                </div>
+                <div class="video-preview" role="img" aria-label="Identidade visual da Alpina Tech; vídeo de apresentação em produção" data-i18n-aria="videoPreviewLabel">
+                    <img src="assets/alpina-tech.jpg" alt="" width="1408" height="768">
+                    <span class="video-preview-label" data-i18n="videoPreviewText">Apresentação em breve</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="dores" aria-labelledby="dores-titulo">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="dores-titulo" data-i18n="challengesTitle">Os desafios que impedem sua evolução</h2>
+                    <p data-i18n="challengesDescription">Processos manuais e dados desconectados dificultam decisões e limitam o crescimento.</p>
+                </div>
+                <div class="grid-dores">
+                    <article class="card-dor">
+                        <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                        <h3 data-i18n="challengeOneTitle">Processos ineficientes</h3>
+                        <p data-i18n="challengeOneDescription">Tarefas repetitivas consomem tempo e aumentam o risco de erros.</p>
+                    </article>
+                    <article class="card-dor">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h3 data-i18n="challengeTwoTitle">Dados sem direção</h3>
+                        <p data-i18n="challengeTwoDescription">Informações espalhadas dificultam enxergar oportunidades e tomar decisões.</p>
+                    </article>
+                    <article class="card-dor">
+                        <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                        <h3 data-i18n="challengeThreeTitle">Crescimento limitado</h3>
+                        <p data-i18n="challengeThreeDescription">Operações pouco escaláveis tornam mais difícil acompanhar as mudanças do mercado.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="solucoes" id="solucoes">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="solutionsTitle">Nossas soluções</h2>
+                    <p data-i18n="solutionsDescription">Tecnologia aplicada aos desafios reais da sua operação.</p>
+                </div>
+                <div class="grid-solucoes">
+                    <article class="card-solucao">
+                        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                        <h3 data-i18n="solutionOneTitle">Engenharia de processos</h3>
+                        <p data-i18n="solutionOneDescription">Analisamos e aprimoramos fluxos de trabalho para gerar operações mais simples e eficientes.</p>
+                    </article>
+                    <article class="card-solucao">
+                        <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                        <h3 data-i18n="solutionTwoTitle">Inteligência artificial</h3>
+                        <p data-i18n="solutionTwoDescription">Identificamos oportunidades para aplicar IA e automatizar atividades com propósito.</p>
+                    </article>
+                    <article class="card-solucao">
+                        <i class="fa-solid fa-database" aria-hidden="true"></i>
+                        <h3 data-i18n="solutionThreeTitle">Dados e analytics</h3>
+                        <p data-i18n="solutionThreeDescription">Organizamos dados e os transformamos em informações úteis para orientar decisões.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="metodo" id="metodo">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="methodTitle">Um método claro, do diagnóstico à evolução</h2>
+                    <p data-i18n="methodDescription">Trabalhamos lado a lado com sua equipe em cada etapa.</p>
+                </div>
+                <div class="timeline">
+                    <article class="step">
+                        <div class="step-number">1</div>
+                        <h3 data-i18n="stepOneTitle">Entender</h3>
+                        <p data-i18n="stepOneDescription">Conhecemos sua operação, seus objetivos e os desafios prioritários.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number">2</div>
+                        <h3 data-i18n="stepTwoTitle">Construir</h3>
+                        <p data-i18n="stepTwoDescription">Desenhamos e implementamos soluções alinhadas à realidade do negócio.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number">3</div>
+                        <h3 data-i18n="stepThreeTitle">Evoluir</h3>
+                        <p data-i18n="stepThreeDescription">Acompanhamos os resultados e aprimoramos a solução continuamente.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contato" id="contato">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="contactTitle">Vamos transformar sua operação?</h2>
+                    <p data-i18n="contactDescription">Conte um pouco sobre o seu desafio. Nossa equipe entrará em contato.</p>
+                </div>
+                <form class="contato-form" action="#" method="post">
+                    <div class="form-group">
+                        <label for="nome" data-i18n="nameLabel">Nome</label>
+                        <input class="form-control" id="nome" name="nome" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="emailLabel">E-mail</label>
+                        <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem" data-i18n="messageLabel">Como podemos ajudar?</label>
+                        <textarea class="form-control" id="mensagem" name="mensagem" rows="4" required></textarea>
+                    </div>
+                    <button class="btn" type="submit" data-i18n="submitButton">Enviar mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <a class="logo" href="#inicio" aria-label="Alpina Tech - início" data-i18n-aria="homeLabel">
+                <img src="assets/alpina-tech-logo.jpg" alt="Alpina Tech">
+            </a>
+            <p data-i18n="copyright">&copy; 2026 Alpina Tech. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="translations.js"></script>
+</body>
+</html>
